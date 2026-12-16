@@ -1,4 +1,4 @@
-const API_BASE = window.INSTACASH_API_BASE || "";
+const API_BASE = window.INSTACASH_API_BASE || "https://instacash.abdelhaymohamed100.workers.dev";
 let adminToken = sessionStorage.getItem("instacash_admin_token") || "";
 
 function authHeaders() {
