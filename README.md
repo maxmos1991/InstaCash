@@ -1,16 +1,15 @@
 # إنستا كاش | InstaCash
 
-واجهة ويب متجاوبة بأسلوب تطبيقات الهاتف (**Mobile-First**) لتحويل الأموال بين المحافظ الإلكترونية في مصر (فودافون كاش، اتصالات كاش، أورنج كاش) و**إنستاباي (InstaPay)**.
+منصة تحويل بين المحافظ الإلكترونية في مصر (فودافون كاش، اتصالات كاش، أورنج كاش) و**إنستاباي (InstaPay)**.
 
-## النشر على GitHub Pages
+## محتويات الحزمة
+- `index.html`: واجهة العملاء الرئيسية.
+- `admin/index.html` و `admin/admin.js`: لوحة التحكم المنفصلة لإدارة الإعدادات، محافظ الاستقبال والحد اليومي، والطلبات.
+- `supabase/schema.sql`: مخطط قاعدة البيانات على Supabase مع RLS ودالة `create_exchange_order_atomic`.
+- `worker/index.js` و `wrangler.toml`: كود Cloudflare Worker مع إشعارات تيليجرام الفورية وتوثيق الجلسات.
 
-1. ارفع محتويات هذا المجلد إلى مستودع (Repository) جديد على **GitHub**.
-2. ادخل إلى **Settings** ➔ **Pages** داخل المستودع.
-3. تحت **Build and deployment** ➔ **Source**، اختر **Deploy from a branch**.
-4. اختر الفرع `main` والمجلد `/ (root)` ثم اضغط **Save**.
-5. سيصبح موقعك متاحاً عبر رابط GitHub Pages خلال دقيقة أو دقيقتين.
-
-## ملاحظات مهمة
-
-- النسخة الأمامية تعمل فوراً على GitHub Pages وتخزن الطلبات والإعدادات محلياً في المتصفح (`localStorage`) مع إمكانية تصدير الطلبات بصيغة `JSON` من تبويب **معاملاتي**.
-- لتشغيل قاعدة بيانات حقيقية ولوحة إدارة مركزية عبر الإنترنت، راجع مجلد `backend/` (`database.sql` و `admin.php`) على استضافة تدعم `PHP` و `MySQL`.
+## خطوات النشر
+1. نفّذ `supabase/schema.sql` داخل SQL Editor في مشروع Supabase.
+2. انشر `worker/index.js` على Cloudflare Workers وأضف المتغيرات السرية (`SUPABASE_URL`, `SUPABASE_SERVICE_ROLE_KEY`, `ADMIN_USER`, `ADMIN_PASS`, `SESSION_SECRET` واختيارياً `TELEGRAM_BOT_TOKEN` و `TELEGRAM_CHAT_ID`).
+3. ضع رابط الـ Worker في `API_BASE_URL` داخل `index.html` وفي `API_BASE` داخل `admin/admin.js`.
+4. ارفع الملفات إلى مستودع GitHub العام (`Public`) وفعّل GitHub Pages من `Settings > Pages`.

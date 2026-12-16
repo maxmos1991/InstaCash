@@ -53,7 +53,6 @@
             border-radius: 20px;
             font-size: 0.75rem;
             font-weight: 700;
-            cursor: pointer;
         }
         .status-badge.closed {
             background: rgba(239, 68, 68, 0.2);
@@ -292,7 +291,7 @@
         }
         .form-group { margin-bottom: 12px; }
         .form-group label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; }
-        .form-group input, .form-group select {
+        .form-group input {
             width: 100%;
             padding: 11px;
             border: 1.5px solid #d1d5db;
@@ -309,7 +308,7 @@
             margin-bottom: 10px;
             font-size: 0.84rem;
         }
-        .badge-pending {
+        .badge-status {
             background: #fef3c7;
             color: #b45309;
             padding: 2px 8px;
@@ -317,6 +316,8 @@
             font-size: 0.75rem;
             font-weight: 700;
         }
+        .badge-status.completed { background: #d1fae5; color: #065f46; }
+        .badge-status.rejected { background: #fee2e2; color: #991b1b; }
         .btn-secondary {
             background: #f3f4f6;
             color: var(--text);
@@ -334,12 +335,12 @@
 <div class="app-container">
     <header>
         <div class="logo">⚡ إنستا كاش <span>InstaCash</span></div>
-        <button id="statusBadge" class="status-badge" onclick="toggleSiteStatus()">🟢 الخدمة متاحة</button>
+        <div id="statusBadge" class="status-badge">🟢 الخدمة متاحة</div>
     </header>
 
     <!-- الصفحة 1: الرئيسية -->
     <div id="page-home" class="page active">
-        <div id="alertBar" class="alert-bar">⏰ الخدمة متاحة يومياً من 02:00 PM حتى 04:00 AM</div>
+        <div id="alertBar" class="alert-bar">⏰ مواعيد العمل اليومية: من 8 صباحا إلى 12 ليلا</div>
         <div class="trust-banner">⚡️ أموالك في أمان ⚡️ حول وأنت مطمئن ⚡️</div>
 
         <div class="card">
@@ -350,15 +351,15 @@
 
             <div class="calc-box">
                 <div class="calc-label">
-                    <span id="sendLabel">أنت ترسل (المبلغ المطلوب تحويله)</span>
+                    <span>أنت ترسل (المبلغ المطلوب تحويله)</span>
                     <span>EGP</span>
                 </div>
                 <div class="calc-row">
                     <input type="number" id="sendAmount" value="1020" min="100" oninput="calcFromSend()">
                     <select id="sendMethod" class="method-select" onchange="updateUI()">
-                        <option value="فودافون كاش">🔴 فودافون كاش</option>
-                        <option value="اتصالات كاش">🟢 اتصالات كاش</option>
-                        <option value="أورنج كاش">🟠 أورنج كاش</option>
+                        <option value="vodafone">🔴 فودافون كاش</option>
+                        <option value="etisalat">🟢 اتصالات كاش</option>
+                        <option value="orange">🟠 أورنج كاش</option>
                     </select>
                     <div id="sendFixedBadge" class="badge-pill" style="display:none;">🟣 InstaPay</div>
                 </div>
@@ -366,23 +367,23 @@
 
             <div class="calc-box">
                 <div class="calc-label">
-                    <span id="receiveLabel">أنت تستقبل (الصافي على حسابك)</span>
+                    <span>أنت تستقبل (الصافي على حسابك)</span>
                     <span>EGP</span>
                 </div>
                 <div class="calc-row">
                     <input type="number" id="receiveAmount" value="1000" min="100" oninput="calcFromReceive()">
                     <div id="receiveFixedBadge" class="badge-pill">🟣 InstaPay</div>
                     <select id="receiveMethod" class="method-select" style="display:none;" onchange="updateUI()">
-                        <option value="فودافون كاش">🔴 فودافون كاش</option>
-                        <option value="اتصالات كاش">🟢 اتصالات كاش</option>
-                        <option value="أورنج كاش">🟠 أورنج كاش</option>
+                        <option value="vodafone">🔴 فودافون كاش</option>
+                        <option value="etisalat">🟢 اتصالات كاش</option>
+                        <option value="orange">🟠 أورنج كاش</option>
                     </select>
                 </div>
             </div>
 
             <div id="rateInfo" class="rate-info">
                 الحد الأدنى: <strong>1,000 جنيه</strong> | الحد الأقصى: <strong>60,000 جنيه</strong><br>
-                سعر الصرف: <strong>1000 إنستاباي = 1020 محفظة كاش</strong> (عمولة 2%)
+                سعر الصرف: <strong>1000 إنستاباي = 1020 محفظة كاش</strong> (20 على الألف)
             </div>
 
             <button id="convertBtn" class="btn-primary" onclick="openCheckout()">تحويل الآن 🚀</button>
@@ -390,7 +391,7 @@
 
         <div class="quick-actions">
             <button class="quick-btn" onclick="switchTab('orders')">📖 عرض معاملاتي السابقة</button>
-            <a id="waQuickBtn" href="https://wa.me/201000000000" target="_blank" class="quick-btn">🎧 التواصل مع الدعم</a>
+            <a id="waQuickBtn" href="https://wa.me/201068571314" target="_blank" class="quick-btn">🎧 التواصل مع الدعم</a>
         </div>
 
         <div class="card">
@@ -434,51 +435,20 @@
         <div class="card">
             <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
                 <div class="section-title" style="margin:0;">📖 سجل معاملاتي السابقة</div>
-                <button class="btn-secondary" onclick="exportOrdersJSON()">تصدير JSON</button>
+                <button class="btn-secondary" onclick="refreshOrders()">تحديث الحالة</button>
             </div>
             <div id="ordersList"></div>
         </div>
     </div>
 
-    <!-- الصفحة 3: المزيد / الإعدادات -->
+    <!-- الصفحة 3: المزيد -->
     <div id="page-more" class="page">
         <div class="card">
-            <div class="section-title">⚙️ إعدادات المنصة والأرقام</div>
-            <div class="form-group">
-                <label>رقم فودافون كاش لاستقبال التحويلات:</label>
-                <input type="text" id="cfgVodafone" oninput="saveConfig()">
-            </div>
-            <div class="form-group">
-                <label>رقم اتصالات كاش لاستقبال التحويلات:</label>
-                <input type="text" id="cfgEtisalat" oninput="saveConfig()">
-            </div>
-            <div class="form-group">
-                <label>رقم أورنج كاش لاستقبال التحويلات:</label>
-                <input type="text" id="cfgOrange" oninput="saveConfig()">
-            </div>
-            <div class="form-group">
-                <label>عنوان إنستاباي (IPA) لاستقبال التحويلات:</label>
-                <input type="text" id="cfgInstapay" oninput="saveConfig()">
-            </div>
-            <div class="form-group">
-                <label>رقم واتساب الدعم الفني (بالكود الدولي مثل 2010...):</label>
-                <input type="text" id="cfgWhatsapp" oninput="saveConfig()">
-            </div>
-            <div class="form-group">
-                <label>عمولة (محافظ كاش ➔ إنستاباي) %:</label>
-                <input type="number" step="0.1" id="cfgCommCashToInsta" oninput="saveConfig(); updateUI();">
-            </div>
-            <div class="form-group">
-                <label>عمولة (إنستاباي ➔ محافظ كاش) %:</label>
-                <input type="number" step="0.1" id="cfgCommInstaToCash" oninput="saveConfig(); updateUI();">
-            </div>
-        </div>
-
-        <div class="card">
-            <div class="section-title">ℹ️ شروط الاستخدام</div>
-            <p style="font-size:0.84rem; line-height:1.8; color:var(--muted);">
-                • يُرجى التأكد من صحة رقم المرسل وعنوان الاستقبال (IPA أو رقم المحفظة) قبل تأكيد الطلب.<br>
-                • يتم مراجعة الطلبات وتنفيذها خلال مواعيد العمل الرسمية.
+            <div class="section-title">ℹ️ شروط الاستخدام ومواعيد العمل</div>
+            <p style="font-size:0.84rem; line-height:1.9; color:var(--muted);">
+                • مواعيد العمل اليومية: <strong id="moreWorkHours">من 8 صباحا إلى 12 ليلا</strong>.<br>
+                • يُرجى التحويل من حساب مطابق لبيانات الطلب وإدخال عنوان الاستقبال (IPA أو رقم المحفظة) بدقة.<br>
+                • إدارة المنصة والعمولات والأرقام تتم عبر لوحة الإدارة المخصصة.
             </p>
         </div>
     </div>
@@ -493,12 +463,12 @@
             <span class="nav-icon">📋</span>
             <span>معاملاتي</span>
         </button>
-        <a id="waNavBtn" href="https://wa.me/201000000000" target="_blank" class="nav-item">
+        <a id="waNavBtn" href="https://wa.me/201068571314" target="_blank" class="nav-item">
             <span class="nav-icon">🎧</span>
             <span>الدعم الفني</span>
         </a>
         <button class="nav-item" id="nav-more" onclick="switchTab('more')">
-            <span class="nav-icon">⚙️</span>
+            <span class="nav-icon">ℹ️</span>
             <span>المزيد</span>
         </button>
     </nav>
@@ -519,106 +489,106 @@
         <div class="wallet-copy-box">
             <div>
                 <div style="font-size:0.75rem; color:var(--muted);">بيانات الاستقبال الخاصة بالمنصة</div>
-                <strong id="targetWalletNumber" style="font-size:1.1rem; letter-spacing:0.5px;">01012345678</strong>
+                <strong id="targetWalletNumber" style="font-size:1.1rem; letter-spacing:0.5px;">01068571314</strong>
             </div>
             <button onclick="copyWallet()" style="background:var(--primary); color:#fff; border:none; padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer;">نسخ</button>
         </div>
 
         <div class="form-group">
             <label id="senderFieldLabel">رقم الهاتف الذي قمت بالتحويل منه:</label>
-            <input type="text" id="senderAccount" placeholder="مثال: 010xxxxxxxx أو name@instapay">
+            <input type="text" id="senderAccount" placeholder="مثال: 010xxxxxxxx">
         </div>
 
         <div class="form-group">
             <label id="receiverFieldLabel">عنوان إنستاباي (IPA) أو رقم الاستلام:</label>
-            <input type="text" id="receiverAccount" placeholder="مثال: username@instapay أو 010xxxxxxxx">
+            <input type="text" id="receiverAccount" placeholder="مثال: ahmedsamy286@instapay">
         </div>
 
-        <button class="btn-primary" onclick="submitOrder()">✅ تأكيد إرسال الطلب</button>
+        <button id="submitOrderBtn" class="btn-primary" onclick="submitOrder()">✅ تأكيد إرسال الطلب</button>
     </div>
 </div>
 
 <script>
-    const DEFAULT_CONFIG = {
-        isOpen: true,
-        vodafone: "01012345678",
-        etisalat: "01112345678",
-        orange: "01212345678",
-        instapay: "instacash@instapay",
-        whatsapp: "201000000000",
-        commCashToInsta: 2.0,
-        commInstaToCash: 1.0,
-        minAmount: 1000,
-        maxAmount: 60000
+    // ضع هنا رابط Cloudflare Worker الخاص بك بعد النشر (مثال: https://instacash-api.your-subdomain.workers.dev)
+    const API_BASE_URL = window.INSTACASH_API_BASE || "";
+
+    const FALLBACK_CONFIG = {
+        site_open: true,
+        work_hours: "من 8 صباحا إلى 12 ليلا",
+        vodafone_wallet: "01068571314",
+        etisalat_wallet: "01068571314",
+        orange_wallet: "01068571314",
+        instapay_ipa: "ahmedsamy286@instapay",
+        whatsapp_number: "201068571314",
+        per_mille_cash_to_insta: 20,
+        per_mille_insta_to_cash: 20,
+        min_amount: 1000,
+        max_amount: 60000
     };
 
-    let config = loadConfig();
+    let config = { ...FALLBACK_CONFIG };
     let direction = "cash_to_instapay";
 
-    function loadConfig() {
-        const saved = localStorage.getItem("instacash_config");
-        return saved ? { ...DEFAULT_CONFIG, ...JSON.parse(saved) } : { ...DEFAULT_CONFIG };
+    const METHOD_LABELS = {
+        vodafone: "فودافون كاش",
+        etisalat: "اتصالات كاش",
+        orange: "أورنج كاش",
+        instapay: "إنستاباي (InstaPay)"
+    };
+
+    function formatWaLink(raw) {
+        const digits = String(raw || FALLBACK_CONFIG.whatsapp_number).replace(/\D/g, "");
+        const normalized = digits.startsWith("01") && digits.length === 11 ? "2" + digits : digits;
+        return `https://wa.me/${normalized}?text=${encodeURIComponent("مرحباً فريق دعم إنستا كاش، أحتاج مساعدة.")}`;
     }
 
-    function saveConfig() {
-        config.vodafone = document.getElementById("cfgVodafone").value.trim() || DEFAULT_CONFIG.vodafone;
-        config.etisalat = document.getElementById("cfgEtisalat").value.trim() || DEFAULT_CONFIG.etisalat;
-        config.orange = document.getElementById("cfgOrange").value.trim() || DEFAULT_CONFIG.orange;
-        config.instapay = document.getElementById("cfgInstapay").value.trim() || DEFAULT_CONFIG.instapay;
-        config.whatsapp = document.getElementById("cfgWhatsapp").value.trim().replace(/\D/g, "") || DEFAULT_CONFIG.whatsapp;
-        config.commCashToInsta = parseFloat(document.getElementById("cfgCommCashToInsta").value);
-        if (isNaN(config.commCashToInsta) || config.commCashToInsta < 0) config.commCashToInsta = 2.0;
-        config.commInstaToCash = parseFloat(document.getElementById("cfgCommInstaToCash").value);
-        if (isNaN(config.commInstaToCash) || config.commInstaToCash < 0) config.commInstaToCash = 1.0;
-
-        localStorage.setItem("instacash_config", JSON.stringify(config));
-        applyConfigToUI();
-    }
-
-    function populateConfigInputs() {
-        document.getElementById("cfgVodafone").value = config.vodafone;
-        document.getElementById("cfgEtisalat").value = config.etisalat;
-        document.getElementById("cfgOrange").value = config.orange;
-        document.getElementById("cfgInstapay").value = config.instapay;
-        document.getElementById("cfgWhatsapp").value = config.whatsapp;
-        document.getElementById("cfgCommCashToInsta").value = config.commCashToInsta;
-        document.getElementById("cfgCommInstaToCash").value = config.commInstaToCash;
-    }
-
-    function applyConfigToUI() {
+    function applyConfig() {
         const badge = document.getElementById("statusBadge");
         const alertBar = document.getElementById("alertBar");
         const convertBtn = document.getElementById("convertBtn");
 
-        if (config.isOpen) {
+        if (config.site_open) {
             badge.className = "status-badge";
             badge.innerText = "🟢 الخدمة متاحة";
-            alertBar.innerText = "⏰ الخدمة متاحة يومياً من 02:00 PM حتى 04:00 AM";
+            alertBar.innerText = `⏰ مواعيد العمل اليومية: ${config.work_hours}`;
             convertBtn.disabled = false;
             convertBtn.innerText = "تحويل الآن 🚀";
         } else {
             badge.className = "status-badge closed";
             badge.innerText = "🔴 متوقف مؤقتاً";
-            alertBar.innerText = "⚠️ الخدمة متوقفة حالياً — يمكنك العودة أثناء مواعيد العمل أو التواصل مع الدعم";
+            alertBar.innerText = `⚠️ الخدمة متوقفة حالياً — مواعيد العمل: ${config.work_hours}`;
             convertBtn.disabled = true;
             convertBtn.innerText = "الخدمة غير متاحة حالياً";
         }
 
-        const waUrl = `https://wa.me/${config.whatsapp}?text=${encodeURIComponent("مرحباً فريق دعم إنستا كاش، أحتاج مساعدة.")}`;
+        document.getElementById("moreWorkHours").innerText = config.work_hours;
+        const waUrl = formatWaLink(config.whatsapp_number);
         document.getElementById("waQuickBtn").href = waUrl;
         document.getElementById("waNavBtn").href = waUrl;
+        updateUI();
+        calcFromReceive();
     }
 
-    function toggleSiteStatus() {
-        config.isOpen = !config.isOpen;
-        localStorage.setItem("instacash_config", JSON.stringify(config));
-        applyConfigToUI();
+    async function loadRemoteConfig() {
+        if (!API_BASE_URL) {
+            applyConfig();
+            return;
+        }
+        try {
+            const res = await fetch(`${API_BASE_URL}/api/config`);
+            if (res.ok) {
+                const data = await res.json();
+                config = { ...FALLBACK_CONFIG, ...data };
+            }
+        } catch (_) {}
+        applyConfig();
     }
 
-    function getCurrentCommission() {
-        return direction === "cash_to_instapay"
-            ? (config.commCashToInsta / 100)
-            : (config.commInstaToCash / 100);
+    function getCurrentRate() {
+        const perMille = direction === "cash_to_instapay"
+            ? Number(config.per_mille_cash_to_insta || 20)
+            : Number(config.per_mille_insta_to_cash || 20);
+        return { perMille, decimal: perMille / 1000 };
     }
 
     function setDirection(dir) {
@@ -637,66 +607,69 @@
     }
 
     function updateUI() {
-        const rate = getCurrentCommission();
-        const pct = (rate * 100).toFixed(1).replace(/\.0$/, "");
-        const sampleSend = Math.round(1000 * (1 + rate));
+        const { perMille, decimal } = getCurrentRate();
+        const sampleSend = Math.round(1000 * (1 + decimal));
+        const minAmt = Number(config.min_amount || 1000);
+        const maxAmt = Number(config.max_amount || 60000);
 
         if (direction === "cash_to_instapay") {
-            const method = document.getElementById("sendMethod").value;
+            const methodKey = document.getElementById("sendMethod").value;
+            const label = METHOD_LABELS[methodKey] || methodKey;
             document.getElementById("rateInfo").innerHTML =
-                `الحد الأدنى: <strong>${config.minAmount.toLocaleString()} جنيه</strong> | الحد الأقصى: <strong>${config.maxAmount.toLocaleString()} جنيه</strong><br>` +
-                `سعر الصرف: <strong>1000 إنستاباي = ${sampleSend} ${method}</strong> (عمولة ${pct}%)`;
+                `الحد الأدنى: <strong>${minAmt.toLocaleString()} جنيه</strong> | الحد الأقصى: <strong>${maxAmt.toLocaleString()} جنيه</strong><br>` +
+                `سعر الصرف: <strong>1000 إنستاباي = ${sampleSend} ${label}</strong> (${perMille} على الألف)`;
         } else {
-            const method = document.getElementById("receiveMethod").value;
+            const methodKey = document.getElementById("receiveMethod").value;
+            const label = METHOD_LABELS[methodKey] || methodKey;
             document.getElementById("rateInfo").innerHTML =
-                `الحد الأدنى: <strong>${config.minAmount.toLocaleString()} جنيه</strong> | الحد الأقصى: <strong>${config.maxAmount.toLocaleString()} جنيه</strong><br>` +
-                `سعر الصرف: <strong>1000 ${method} = ${sampleSend} إنستاباي</strong> (عمولة ${pct}%)`;
+                `الحد الأدنى: <strong>${minAmt.toLocaleString()} جنيه</strong> | الحد الأقصى: <strong>${maxAmt.toLocaleString()} جنيه</strong><br>` +
+                `سعر الصرف: <strong>1000 ${label} = ${sampleSend} إنستاباي</strong> (${perMille} على الألف)`;
         }
     }
 
     function calcFromSend() {
-        const rate = getCurrentCommission();
+        const { decimal } = getCurrentRate();
         const send = parseFloat(document.getElementById("sendAmount").value) || 0;
-        const receive = Math.floor(send / (1 + rate));
-        document.getElementById("receiveAmount").value = receive;
+        document.getElementById("receiveAmount").value = Math.floor(send / (1 + decimal));
     }
 
     function calcFromReceive() {
-        const rate = getCurrentCommission();
+        const { decimal } = getCurrentRate();
         const receive = parseFloat(document.getElementById("receiveAmount").value) || 0;
-        const send = Math.ceil(receive * (1 + rate));
-        document.getElementById("sendAmount").value = send;
+        document.getElementById("sendAmount").value = Math.ceil(receive * (1 + decimal));
     }
 
-    function getReceivingTarget(methodName) {
-        if (direction === "instapay_to_cash") return config.instapay;
-        if (methodName.includes("فودافون")) return config.vodafone;
-        if (methodName.includes("اتصالات")) return config.etisalat;
-        if (methodName.includes("أورنج")) return config.orange;
-        return config.vodafone;
+    function getReceivingTarget(walletKey) {
+        if (direction === "instapay_to_cash") return config.instapay_ipa;
+        if (walletKey === "vodafone") return config.vodafone_wallet;
+        if (walletKey === "etisalat") return config.etisalat_wallet;
+        if (walletKey === "orange") return config.orange_wallet;
+        return config.vodafone_wallet;
     }
 
     function openCheckout() {
-        if (!config.isOpen) return;
+        if (!config.site_open) return;
 
         const receive = parseFloat(document.getElementById("receiveAmount").value) || 0;
         const send = parseFloat(document.getElementById("sendAmount").value) || 0;
+        const minAmt = Number(config.min_amount || 1000);
+        const maxAmt = Number(config.max_amount || 60000);
 
-        if (receive < config.minAmount || receive > config.maxAmount) {
-            alert(`⚠️ يجب أن يكون مبلغ الاستلام بين ${config.minAmount.toLocaleString()} و ${config.maxAmount.toLocaleString()} جنيه.`);
+        if (receive < minAmt || receive > maxAmt) {
+            alert(`⚠️ يجب أن يكون مبلغ الاستلام بين ${minAmt.toLocaleString()} و ${maxAmt.toLocaleString()} جنيه.`);
             return;
         }
 
         const isCashToInsta = direction === "cash_to_instapay";
-        const activeWalletMethod = isCashToInsta
+        const walletKey = isCashToInsta
             ? document.getElementById("sendMethod").value
             : document.getElementById("receiveMethod").value;
 
-        const sendMethodText = isCashToInsta ? activeWalletMethod : "إنستاباي (InstaPay)";
-        const target = getReceivingTarget(activeWalletMethod);
+        const sendText = isCashToInsta ? METHOD_LABELS[walletKey] : METHOD_LABELS.instapay;
+        const target = getReceivingTarget(walletKey);
 
         document.getElementById("modalSendAmt").innerText = send;
-        document.getElementById("modalSendMethod").innerText = sendMethodText;
+        document.getElementById("modalSendMethod").innerText = sendText;
         document.getElementById("targetWalletNumber").innerText = target;
 
         document.getElementById("senderFieldLabel").innerText = isCashToInsta
@@ -708,9 +681,9 @@
 
         document.getElementById("receiverFieldLabel").innerText = isCashToInsta
             ? "عنوان إنستاباي (IPA) أو رقم الاستلام:"
-            : `رقم محفظة (${activeWalletMethod}) المطلوب الاستلام عليها:`;
+            : `رقم محفظة (${METHOD_LABELS[walletKey]}) المطلوب الاستلام عليها:`;
         document.getElementById("receiverAccount").placeholder = isCashToInsta
-            ? "مثال: username@instapay"
+            ? "مثال: ahmedsamy286@instapay"
             : "مثال: 010xxxxxxxx";
 
         document.getElementById("checkoutModal").classList.add("show");
@@ -726,7 +699,13 @@
         alert("تم النسخ: " + num);
     }
 
-    function submitOrder() {
+    function mapStatusLabel(status) {
+        if (status === "completed") return { text: "مكتمل ✅", cls: "completed" };
+        if (status === "rejected") return { text: "مرفوض ❌", cls: "rejected" };
+        return { text: "قيد المراجعة ⏳", cls: "" };
+    }
+
+    async function submitOrder() {
         const sender = document.getElementById("senderAccount").value.trim();
         const receiver = document.getElementById("receiverAccount").value.trim();
 
@@ -736,64 +715,105 @@
         }
 
         const isCashToInsta = direction === "cash_to_instapay";
-        const activeWalletMethod = isCashToInsta
+        const walletKey = isCashToInsta
             ? document.getElementById("sendMethod").value
             : document.getElementById("receiveMethod").value;
 
-        const order = {
-            id: "IC-" + Math.floor(100000 + Math.random() * 900000),
-            direction: isCashToInsta ? `${activeWalletMethod} ➔ InstaPay` : `InstaPay ➔ ${activeWalletMethod}`,
-            send: document.getElementById("sendAmount").value,
-            receive: document.getElementById("receiveAmount").value,
-            target: document.getElementById("targetWalletNumber").innerText,
-            sender: sender,
-            receiver: receiver,
-            date: new Date().toLocaleString("ar-EG"),
-            status: "قيد المراجعة ⏳"
+        const payload = {
+            direction,
+            wallet_provider: walletKey,
+            send_method: isCashToInsta ? METHOD_LABELS[walletKey] : METHOD_LABELS.instapay,
+            receive_method: isCashToInsta ? METHOD_LABELS.instapay : METHOD_LABELS[walletKey],
+            send_amount: Number(document.getElementById("sendAmount").value),
+            receive_amount: Number(document.getElementById("receiveAmount").value),
+            target_account: document.getElementById("targetWalletNumber").innerText,
+            sender_account: sender,
+            receiver_account: receiver
         };
 
-        const orders = JSON.parse(localStorage.getItem("instacash_orders") || "[]");
-        orders.unshift(order);
-        localStorage.setItem("instacash_orders", JSON.stringify(orders));
+        let createdOrder = {
+            order_code: "IC-" + Math.floor(100000 + Math.random() * 900000),
+            ...payload,
+            status: "pending",
+            created_at: new Date().toISOString()
+        };
+
+        if (API_BASE_URL) {
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/orders`, {
+                    method: "POST",
+                    headers: { "Content-Type": "application/json" },
+                    body: JSON.stringify(payload)
+                });
+                if (!res.ok) {
+                    const err = await res.json().catch(() => ({}));
+                    alert(err.error || "تعذر إرسال الطلب، حاول مرة أخرى.");
+                    return;
+                }
+                const saved = await res.json();
+                createdOrder = saved.order || createdOrder;
+            } catch (_) {
+                alert("⚠️ تعذر الاتصال بالخادم، تحقق من اتصالك بالإنترنت.");
+                return;
+            }
+        }
+
+        const localCodes = JSON.parse(localStorage.getItem("instacash_my_order_codes") || "[]");
+        if (!localCodes.includes(createdOrder.order_code)) {
+            localCodes.unshift(createdOrder.order_code);
+            localStorage.setItem("instacash_my_order_codes", JSON.stringify(localCodes));
+        }
+
+        const localOrders = JSON.parse(localStorage.getItem("instacash_local_orders") || "[]");
+        localOrders.unshift(createdOrder);
+        localStorage.setItem("instacash_local_orders", JSON.stringify(localOrders));
 
         document.getElementById("senderAccount").value = "";
         document.getElementById("receiverAccount").value = "";
         closeModal();
 
-        alert(`🎉 تم تسجيل الطلب رقم ${order.id} بنجاح!`);
+        alert(`🎉 تم تسجيل الطلب رقم ${createdOrder.order_code} بنجاح!`);
         switchTab("orders");
     }
 
-    function renderOrders() {
-        const orders = JSON.parse(localStorage.getItem("instacash_orders") || "[]");
+    async function refreshOrders() {
+        const codes = JSON.parse(localStorage.getItem("instacash_my_order_codes") || "[]");
+        let orders = JSON.parse(localStorage.getItem("instacash_local_orders") || "[]");
+
+        if (API_BASE_URL && codes.length > 0) {
+            try {
+                const res = await fetch(`${API_BASE_URL}/api/orders/lookup?codes=${encodeURIComponent(codes.join(","))}`);
+                if (res.ok) {
+                    const data = await res.json();
+                    if (Array.isArray(data.orders)) {
+                        orders = data.orders;
+                        localStorage.setItem("instacash_local_orders", JSON.stringify(orders));
+                    }
+                }
+            } catch (_) {}
+        }
+
         const container = document.getElementById("ordersList");
-        if (orders.length === 0) {
+        if (!orders || orders.length === 0) {
             container.innerHTML = `<p style="color:var(--muted); font-size:0.85rem; text-align:center; padding:20px 0;">لا توجد معاملات مسجلة حتى الآن.</p>`;
             return;
         }
 
-        container.innerHTML = orders.map(o => `
-            <div class="tx-card">
-                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
-                    <strong>#${o.id} • ${o.direction}</strong>
-                    <span class="badge-pending">${o.status}</span>
+        container.innerHTML = orders.map(o => {
+            const st = mapStatusLabel(o.status);
+            const routeText = `${o.send_method || ""} ➔ ${o.receive_method || ""}`;
+            return `
+                <div class="tx-card">
+                    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                        <strong>#${o.order_code} • ${routeText}</strong>
+                        <span class="badge-status ${st.cls}">${st.text}</span>
+                    </div>
+                    <div>المُرسل: <b>${o.send_amount} ج.م</b> (إلى: <code>${o.target_account}</code>)</div>
+                    <div>المُستلم: <b style="color:#059669;">${o.receive_amount} ج.م</b> (إلى: <code>${o.receiver_account}</code>)</div>
+                    ${o.admin_note ? `<div style="margin-top:4px; color:#b45309;">ملاحظة: ${o.admin_note}</div>` : ""}
                 </div>
-                <div>المُرسل: <b>${o.send} ج.م</b> (إلى: <code>${o.target}</code>)</div>
-                <div>المُستلم: <b style="color:#059669;">${o.receive} ج.م</b> (إلى: <code>${o.receiver}</code>)</div>
-                <div style="font-size:0.75rem; color:var(--muted); margin-top:4px;">${o.date}</div>
-            </div>
-        `).join("");
-    }
-
-    function exportOrdersJSON() {
-        const orders = JSON.parse(localStorage.getItem("instacash_orders") || "[]");
-        const blob = new Blob([JSON.stringify(orders, null, 2)], { type: "application/json" });
-        const url = URL.createObjectURL(blob);
-        const a = document.createElement("a");
-        a.href = url;
-        a.download = "instacash-orders.json";
-        a.click();
-        URL.revokeObjectURL(url);
+            `;
+        }).join("");
     }
 
     function switchTab(tab) {
@@ -804,13 +824,10 @@
         const navBtn = document.getElementById("nav-" + tab);
         if (navBtn) navBtn.classList.add("active");
 
-        if (tab === "orders") renderOrders();
-        if (tab === "more") populateConfigInputs();
+        if (tab === "orders") refreshOrders();
     }
 
-    applyConfigToUI();
-    updateUI();
-    calcFromReceive();
+    loadRemoteConfig();
 </script>
 
 </body>

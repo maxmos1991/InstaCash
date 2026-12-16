@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>لوحة إدارة إنستا كاش | InstaCash Admin</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background: #f3f4f6; color: #1f2937; padding: 20px; }
+        .wrap { max-width: 1020px; margin: 0 auto; }
+        .card { background: #fff; padding: 20px; border-radius: 16px; margin-bottom: 18px; box-shadow: 0 3px 10px rgba(0,0,0,0.05); }
+        h2 { color: #4c1d95; margin-bottom: 14px; }
+        h3 { color: #5b21b6; margin-bottom: 12px; font-size: 1.05rem; }
+        .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+        .form-group { margin-bottom: 10px; }
+        label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 4px; }
+        input, select { width: 100%; padding: 9px 11px; border: 1.5px solid #d1d5db; border-radius: 10px; font-size: 0.9rem; }
+        .btn { background: #5b21b6; color: #fff; border: none; padding: 10px 16px; border-radius: 10px; font-weight: 700; cursor: pointer; }
+        .btn-sm { padding: 6px 10px; font-size: 0.8rem; }
+        table { width: 100%; border-collapse: collapse; margin-top: 10px; font-size: 0.85rem; }
+        th, td { padding: 10px; border-bottom: 1px solid #e5e7eb; text-align: right; }
+        th { background: #5b21b6; color: #fff; }
+        .hidden { display: none; }
+    </style>
+</head>
+<body>
+<div class="wrap">
+    <h2>⚙️ لوحة تحكم إنستا كاش (الطلبات، الحدود اليومية، والإعدادات)</h2>
+
+    <div id="loginCard" class="card" style="max-width:420px; margin:40px auto;">
+        <h3>تسجيل دخول المشرف</h3>
+        <div class="form-group">
+            <label>اسم المستخدم:</label>
+            <input type="text" id="loginUser" value="admin">
+        </div>
+        <div class="form-group">
+            <label>كلمة المرور:</label>
+            <input type="password" id="loginPass" placeholder="••••••••">
+        </div>
+        <button class="btn" style="width:100%;" onclick="loginAdmin()">دخول</button>
+    </div>
+
+    <div id="dashboard" class="hidden">
+        <div class="card">
+            <h3>إعدادات المنصة والعمولات والأرقام</h3>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>حالة الموقع:</label>
+                    <select id="siteOpen">
+                        <option value="true">🟢 متاح للعمل</option>
+                        <option value="false">🔴 متوقف مؤقتاً</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>مواعيد العمل اليومية:</label>
+                    <input type="text" id="workHours">
+                </div>
+                <div class="form-group">
+                    <label>رقم فودافون كاش:</label>
+                    <input type="text" id="vodafoneWallet">
+                </div>
+                <div class="form-group">
+                    <label>رقم اتصالات كاش:</label>
+                    <input type="text" id="etisalatWallet">
+                </div>
+                <div class="form-group">
+                    <label>رقم أورنج كاش:</label>
+                    <input type="text" id="orangeWallet">
+                </div>
+                <div class="form-group">
+                    <label>عنوان إنستاباي (IPA):</label>
+                    <input type="text" id="instapayIpa">
+                </div>
+                <div class="form-group">
+                    <label>رقم واتساب الدعم:</label>
+                    <input type="text" id="whatsappNumber">
+                </div>
+                <div class="form-group">
+                    <label>عمولة (كاش ➔ إنستاباي) لكل 1000:</label>
+                    <input type="number" id="perMilleCashToInsta">
+                </div>
+                <div class="form-group">
+                    <label>عمولة (إنستاباي ➔ كاش) لكل 1000:</label>
+                    <input type="number" id="perMilleInstaToCash">
+                </div>
+            </div>
+            <button class="btn" onclick="saveSettings()">💾 حفظ التغييرات</button>
+        </div>
+
+        <div class="card">
+            <h3>💳 محافظ وحسابات الاستقبال والحد اليومي</h3>
+            <div class="grid-2">
+                <div class="form-group">
+                    <label>الوسيلة:</label>
+                    <select id="newWalletProvider">
+                        <option value="vodafone">فودافون كاش</option>
+                        <option value="etisalat">اتصالات كاش</option>
+                        <option value="orange">أورنج كاش</option>
+                        <option value="instapay">إنستاباي (IPA)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>الرقم أو عنوان IPA:</label>
+                    <input type="text" id="newWalletValue" placeholder="01068571314 أو name@instapay">
+                </div>
+                <div class="form-group">
+                    <label>الحد اليومي (جنيه):</label>
+                    <input type="number" id="newWalletLimit" value="60000">
+                </div>
+            </div>
+            <button class="btn btn-sm" onclick="addWalletAccount()">➕ إضافة حساب استقبال</button>
+
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الوسيلة</th>
+                            <th>الرقم / IPA</th>
+                            <th>المستخدم اليوم</th>
+                            <th>الحد اليومي</th>
+                            <th>المتبقي</th>
+                        </tr>
+                    </thead>
+                    <tbody id="walletsBody"></tbody>
+                </table>
+            </div>
+        </div>
+
+        <div class="card">
+            <h3>📋 طلبات التحويل الواردة</h3>
+            <div style="overflow-x:auto;">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>الكود</th>
+                            <th>المسار</th>
+                            <th>المُرسل</th>
+                            <th>الصافي</th>
+                            <th>الاستقبال</th>
+                            <th>من</th>
+                            <th>إلى</th>
+                            <th>الحالة</th>
+                            <th>إجراء</th>
+                        </tr>
+                    </thead>
+                    <tbody id="ordersBody"></tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="./admin.js"></script>
+</body>
+</html>
