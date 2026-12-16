@@ -1,0 +1,817 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>إنستا كاش | InstaCash - تحويل فوري وآمن</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #5b21b6;
+            --primary-dark: #4c1d95;
+            --primary-light: #ede9fe;
+            --accent: #10b981;
+            --danger: #dc2626;
+            --bg: #f3f4f6;
+            --card: #ffffff;
+            --text: #1f2937;
+            --muted: #6b7280;
+            --border: #e5e7eb;
+        }
+        * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Cairo', sans-serif; }
+        body { background-color: #e5e7eb; color: var(--text); display: flex; justify-content: center; }
+
+        .app-container {
+            width: 100%;
+            max-width: 480px;
+            min-height: 100vh;
+            background: var(--bg);
+            padding-bottom: 85px;
+            position: relative;
+            box-shadow: 0 0 25px rgba(0,0,0,0.1);
+        }
+
+        header {
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            padding: 18px 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom-left-radius: 22px;
+            border-bottom-right-radius: 22px;
+        }
+        .logo { font-size: 1.35rem; font-weight: 800; display: flex; align-items: center; gap: 8px; }
+        .logo span { background: #fff; color: var(--primary); padding: 2px 8px; border-radius: 8px; font-size: 0.85rem; }
+        .status-badge {
+            background: rgba(16, 185, 129, 0.2);
+            border: 1px solid #10b981;
+            color: #a7f3d0;
+            padding: 4px 10px;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+        .status-badge.closed {
+            background: rgba(239, 68, 68, 0.2);
+            border-color: #f87171;
+            color: #fecaca;
+        }
+
+        .alert-bar {
+            background: #fef3c7;
+            color: #92400e;
+            padding: 10px 15px;
+            margin: 12px 15px 0;
+            border-radius: 12px;
+            font-size: 0.82rem;
+            text-align: center;
+            font-weight: 700;
+            border: 1px solid #fde68a;
+        }
+        .trust-banner {
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 800;
+            color: var(--primary);
+            margin: 10px 0;
+        }
+
+        .card {
+            background: var(--card);
+            margin: 12px 15px;
+            padding: 18px;
+            border-radius: 18px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.04);
+        }
+
+        .route-tabs {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 8px;
+            background: #f3f4f6;
+            padding: 5px;
+            border-radius: 12px;
+            margin-bottom: 14px;
+        }
+        .route-tab {
+            border: none;
+            background: transparent;
+            padding: 8px;
+            border-radius: 9px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            color: var(--muted);
+            cursor: pointer;
+        }
+        .route-tab.active {
+            background: #fff;
+            color: var(--primary);
+            box-shadow: 0 2px 6px rgba(0,0,0,0.06);
+        }
+
+        .calc-box {
+            background: #f9fafb;
+            border: 1.5px solid var(--border);
+            border-radius: 14px;
+            padding: 12px 15px;
+            margin-bottom: 12px;
+            transition: 0.2s;
+        }
+        .calc-box:focus-within { border-color: var(--primary); background: #fff; }
+        .calc-label {
+            font-size: 0.8rem;
+            color: var(--muted);
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 6px;
+            font-weight: 700;
+        }
+        .calc-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+        .calc-row input {
+            width: 55%;
+            border: none;
+            background: transparent;
+            font-size: 1.35rem;
+            font-weight: 800;
+            color: var(--text);
+            outline: none;
+        }
+        .method-select {
+            background: var(--primary-light);
+            color: var(--primary);
+            border: none;
+            padding: 8px 10px;
+            border-radius: 10px;
+            font-weight: 700;
+            font-size: 0.82rem;
+            outline: none;
+        }
+        .badge-pill {
+            background: #e0e7ff;
+            color: #3730a3;
+            padding: 8px 12px;
+            border-radius: 10px;
+            font-weight: 800;
+            font-size: 0.82rem;
+            white-space: nowrap;
+        }
+
+        .rate-info {
+            background: #f9fafb;
+            border: 1px solid var(--border);
+            padding: 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            color: var(--muted);
+            text-align: center;
+            margin-bottom: 14px;
+            line-height: 1.7;
+        }
+        .rate-info strong { color: var(--text); }
+
+        .btn-primary {
+            width: 100%;
+            background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+            color: #fff;
+            border: none;
+            padding: 14px;
+            border-radius: 14px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(91, 33, 182, 0.25);
+        }
+        .btn-primary:disabled {
+            background: #9ca3af;
+            box-shadow: none;
+            cursor: not-allowed;
+        }
+
+        .quick-actions { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin: 12px 15px; }
+        .quick-btn {
+            background: #fff;
+            border: 1px solid var(--border);
+            padding: 12px;
+            border-radius: 14px;
+            text-align: center;
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text);
+            cursor: pointer;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .section-title { font-size: 1rem; font-weight: 800; margin-bottom: 12px; color: var(--primary-dark); }
+        .features-list { list-style: none; font-size: 0.88rem; line-height: 2.1; }
+        .step-item { display: flex; gap: 12px; margin-bottom: 12px; align-items: flex-start; }
+        .step-num {
+            background: var(--primary);
+            color: #fff;
+            width: 26px;
+            height: 26px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.8rem;
+            font-weight: 700;
+            flex-shrink: 0;
+            margin-top: 2px;
+        }
+        .step-text h4 { font-size: 0.9rem; font-weight: 700; }
+        .step-text p { font-size: 0.8rem; color: var(--muted); }
+
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            width: 100%;
+            max-width: 480px;
+            background: #fff;
+            display: flex;
+            justify-content: space-around;
+            padding: 10px 0;
+            border-top: 1px solid var(--border);
+            z-index: 100;
+        }
+        .nav-item {
+            background: none;
+            border: none;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            font-size: 0.75rem;
+            color: var(--muted);
+            font-weight: 600;
+            cursor: pointer;
+            gap: 3px;
+            text-decoration: none;
+        }
+        .nav-item.active { color: var(--primary); font-weight: 800; }
+        .nav-icon { font-size: 1.2rem; }
+
+        .page { display: none; }
+        .page.active { display: block; }
+
+        .modal {
+            display: none;
+            position: fixed;
+            inset: 0;
+            background: rgba(0,0,0,0.6);
+            z-index: 200;
+            justify-content: center;
+            align-items: flex-end;
+        }
+        .modal.show { display: flex; }
+        .modal-content {
+            background: #fff;
+            width: 100%;
+            max-width: 480px;
+            border-top-left-radius: 24px;
+            border-top-right-radius: 24px;
+            padding: 22px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        .wallet-copy-box {
+            background: #f3e8ff;
+            border: 1px dashed var(--primary);
+            padding: 12px;
+            border-radius: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin: 12px 0;
+        }
+        .form-group { margin-bottom: 12px; }
+        .form-group label { display: block; font-size: 0.82rem; font-weight: 700; margin-bottom: 5px; }
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 11px;
+            border: 1.5px solid #d1d5db;
+            border-radius: 10px;
+            font-size: 0.92rem;
+            background: #fff;
+        }
+
+        .tx-card {
+            border-right: 4px solid var(--primary);
+            padding: 12px;
+            background: #f9fafb;
+            border-radius: 10px;
+            margin-bottom: 10px;
+            font-size: 0.84rem;
+        }
+        .badge-pending {
+            background: #fef3c7;
+            color: #b45309;
+            padding: 2px 8px;
+            border-radius: 6px;
+            font-size: 0.75rem;
+            font-weight: 700;
+        }
+        .btn-secondary {
+            background: #f3f4f6;
+            color: var(--text);
+            border: 1px solid var(--border);
+            padding: 8px 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            cursor: pointer;
+        }
+    </style>
+</head>
+<body>
+
+<div class="app-container">
+    <header>
+        <div class="logo">⚡ إنستا كاش <span>InstaCash</span></div>
+        <button id="statusBadge" class="status-badge" onclick="toggleSiteStatus()">🟢 الخدمة متاحة</button>
+    </header>
+
+    <!-- الصفحة 1: الرئيسية -->
+    <div id="page-home" class="page active">
+        <div id="alertBar" class="alert-bar">⏰ الخدمة متاحة يومياً من 02:00 PM حتى 04:00 AM</div>
+        <div class="trust-banner">⚡️ أموالك في أمان ⚡️ حول وأنت مطمئن ⚡️</div>
+
+        <div class="card">
+            <div class="route-tabs">
+                <button id="tab-cash-to-instapay" class="route-tab active" onclick="setDirection('cash_to_instapay')">محافظ كاش ➔ إنستاباي</button>
+                <button id="tab-instapay-to-cash" class="route-tab" onclick="setDirection('instapay_to_cash')">إنستاباي ➔ محافظ كاش</button>
+            </div>
+
+            <div class="calc-box">
+                <div class="calc-label">
+                    <span id="sendLabel">أنت ترسل (المبلغ المطلوب تحويله)</span>
+                    <span>EGP</span>
+                </div>
+                <div class="calc-row">
+                    <input type="number" id="sendAmount" value="1020" min="100" oninput="calcFromSend()">
+                    <select id="sendMethod" class="method-select" onchange="updateUI()">
+                        <option value="فودافون كاش">🔴 فودافون كاش</option>
+                        <option value="اتصالات كاش">🟢 اتصالات كاش</option>
+                        <option value="أورنج كاش">🟠 أورنج كاش</option>
+                    </select>
+                    <div id="sendFixedBadge" class="badge-pill" style="display:none;">🟣 InstaPay</div>
+                </div>
+            </div>
+
+            <div class="calc-box">
+                <div class="calc-label">
+                    <span id="receiveLabel">أنت تستقبل (الصافي على حسابك)</span>
+                    <span>EGP</span>
+                </div>
+                <div class="calc-row">
+                    <input type="number" id="receiveAmount" value="1000" min="100" oninput="calcFromReceive()">
+                    <div id="receiveFixedBadge" class="badge-pill">🟣 InstaPay</div>
+                    <select id="receiveMethod" class="method-select" style="display:none;" onchange="updateUI()">
+                        <option value="فودافون كاش">🔴 فودافون كاش</option>
+                        <option value="اتصالات كاش">🟢 اتصالات كاش</option>
+                        <option value="أورنج كاش">🟠 أورنج كاش</option>
+                    </select>
+                </div>
+            </div>
+
+            <div id="rateInfo" class="rate-info">
+                الحد الأدنى: <strong>1,000 جنيه</strong> | الحد الأقصى: <strong>60,000 جنيه</strong><br>
+                سعر الصرف: <strong>1000 إنستاباي = 1020 محفظة كاش</strong> (عمولة 2%)
+            </div>
+
+            <button id="convertBtn" class="btn-primary" onclick="openCheckout()">تحويل الآن 🚀</button>
+        </div>
+
+        <div class="quick-actions">
+            <button class="quick-btn" onclick="switchTab('orders')">📖 عرض معاملاتي السابقة</button>
+            <a id="waQuickBtn" href="https://wa.me/201000000000" target="_blank" class="quick-btn">🎧 التواصل مع الدعم</a>
+        </div>
+
+        <div class="card">
+            <div class="section-title">لماذا تختار إنستا كاش؟</div>
+            <ul class="features-list">
+                <li>✔️ أسرع خدمة تحويل في مصر (خلال 3 إلى 10 دقائق)</li>
+                <li>✔️ أعلى معايير الأمان والموثوقية لمعاملاتك</li>
+                <li>✔️ دعم فني فوري ومباشر عبر واتساب</li>
+                <li>✔️ شفافية كاملة ولا توجد أي رسوم خفية</li>
+            </ul>
+        </div>
+
+        <div class="card">
+            <div class="section-title">كيف يعمل الموقع؟</div>
+            <div class="step-item">
+                <div class="step-num">1</div>
+                <div class="step-text">
+                    <h4>أدخل المبلغ</h4>
+                    <p>حدد المبلغ الذي تريد استلامه أو إرساله وسيظهر لك الصافي تلقائياً.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">2</div>
+                <div class="step-text">
+                    <h4>قم بالدفع</h4>
+                    <p>حوّل المبلغ المطلوب إلى رقم الاستقبال المخصص لطلبك.</p>
+                </div>
+            </div>
+            <div class="step-item">
+                <div class="step-num">3</div>
+                <div class="step-text">
+                    <h4>تأكيد الدفع</h4>
+                    <p>أدخل بيانات التحويل والاستلام وسنقوم بتنفيذ العملية فوراً.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- الصفحة 2: معاملاتي -->
+    <div id="page-orders" class="page">
+        <div class="card">
+            <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                <div class="section-title" style="margin:0;">📖 سجل معاملاتي السابقة</div>
+                <button class="btn-secondary" onclick="exportOrdersJSON()">تصدير JSON</button>
+            </div>
+            <div id="ordersList"></div>
+        </div>
+    </div>
+
+    <!-- الصفحة 3: المزيد / الإعدادات -->
+    <div id="page-more" class="page">
+        <div class="card">
+            <div class="section-title">⚙️ إعدادات المنصة والأرقام</div>
+            <div class="form-group">
+                <label>رقم فودافون كاش لاستقبال التحويلات:</label>
+                <input type="text" id="cfgVodafone" oninput="saveConfig()">
+            </div>
+            <div class="form-group">
+                <label>رقم اتصالات كاش لاستقبال التحويلات:</label>
+                <input type="text" id="cfgEtisalat" oninput="saveConfig()">
+            </div>
+            <div class="form-group">
+                <label>رقم أورنج كاش لاستقبال التحويلات:</label>
+                <input type="text" id="cfgOrange" oninput="saveConfig()">
+            </div>
+            <div class="form-group">
+                <label>عنوان إنستاباي (IPA) لاستقبال التحويلات:</label>
+                <input type="text" id="cfgInstapay" oninput="saveConfig()">
+            </div>
+            <div class="form-group">
+                <label>رقم واتساب الدعم الفني (بالكود الدولي مثل 2010...):</label>
+                <input type="text" id="cfgWhatsapp" oninput="saveConfig()">
+            </div>
+            <div class="form-group">
+                <label>عمولة (محافظ كاش ➔ إنستاباي) %:</label>
+                <input type="number" step="0.1" id="cfgCommCashToInsta" oninput="saveConfig(); updateUI();">
+            </div>
+            <div class="form-group">
+                <label>عمولة (إنستاباي ➔ محافظ كاش) %:</label>
+                <input type="number" step="0.1" id="cfgCommInstaToCash" oninput="saveConfig(); updateUI();">
+            </div>
+        </div>
+
+        <div class="card">
+            <div class="section-title">ℹ️ شروط الاستخدام</div>
+            <p style="font-size:0.84rem; line-height:1.8; color:var(--muted);">
+                • يُرجى التأكد من صحة رقم المرسل وعنوان الاستقبال (IPA أو رقم المحفظة) قبل تأكيد الطلب.<br>
+                • يتم مراجعة الطلبات وتنفيذها خلال مواعيد العمل الرسمية.
+            </p>
+        </div>
+    </div>
+
+    <!-- شريط التنقل السفلي -->
+    <nav class="bottom-nav">
+        <button class="nav-item active" id="nav-home" onclick="switchTab('home')">
+            <span class="nav-icon">🏠</span>
+            <span>الرئيسية</span>
+        </button>
+        <button class="nav-item" id="nav-orders" onclick="switchTab('orders')">
+            <span class="nav-icon">📋</span>
+            <span>معاملاتي</span>
+        </button>
+        <a id="waNavBtn" href="https://wa.me/201000000000" target="_blank" class="nav-item">
+            <span class="nav-icon">🎧</span>
+            <span>الدعم الفني</span>
+        </a>
+        <button class="nav-item" id="nav-more" onclick="switchTab('more')">
+            <span class="nav-icon">⚙️</span>
+            <span>المزيد</span>
+        </button>
+    </nav>
+</div>
+
+<!-- نافذة تأكيد الدفع -->
+<div class="modal" id="checkoutModal">
+    <div class="modal-content">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+            <h3 style="font-size:1.1rem; color:var(--primary);">تأكيد عملية التحويل</h3>
+            <button onclick="closeModal()" style="background:none; border:none; font-size:1.3rem; cursor:pointer;">✖</button>
+        </div>
+
+        <p style="font-size:0.85rem; color:var(--muted);">
+            يرجى تحويل مبلغ <strong id="modalSendAmt" style="color:var(--danger); font-size:1rem;">1020</strong> جنيه عبر <strong id="modalSendMethod">فودافون كاش</strong> إلى بيانات الاستقبال التالية:
+        </p>
+
+        <div class="wallet-copy-box">
+            <div>
+                <div style="font-size:0.75rem; color:var(--muted);">بيانات الاستقبال الخاصة بالمنصة</div>
+                <strong id="targetWalletNumber" style="font-size:1.1rem; letter-spacing:0.5px;">01012345678</strong>
+            </div>
+            <button onclick="copyWallet()" style="background:var(--primary); color:#fff; border:none; padding:8px 14px; border-radius:8px; font-weight:700; cursor:pointer;">نسخ</button>
+        </div>
+
+        <div class="form-group">
+            <label id="senderFieldLabel">رقم الهاتف الذي قمت بالتحويل منه:</label>
+            <input type="text" id="senderAccount" placeholder="مثال: 010xxxxxxxx أو name@instapay">
+        </div>
+
+        <div class="form-group">
+            <label id="receiverFieldLabel">عنوان إنستاباي (IPA) أو رقم الاستلام:</label>
+            <input type="text" id="receiverAccount" placeholder="مثال: username@instapay أو 010xxxxxxxx">
+        </div>
+
+        <button class="btn-primary" onclick="submitOrder()">✅ تأكيد إرسال الطلب</button>
+    </div>
+</div>
+
+<script>
+    const DEFAULT_CONFIG = {
+        isOpen: true,
+        vodafone: "01012345678",
+        etisalat: "01112345678",
+        orange: "01212345678",
+        instapay: "instacash@instapay",
+        whatsapp: "201000000000",
+        commCashToInsta: 2.0,
+        commInstaToCash: 1.0,
+        minAmount: 1000,
+        maxAmount: 60000
+    };
+
+    let config = loadConfig();
+    let direction = "cash_to_instapay";
+
+    function loadConfig() {
+        const saved = localStorage.getItem("instacash_config");
+        return saved ? { ...DEFAULT_CONFIG, ...JSON.parse(saved) } : { ...DEFAULT_CONFIG };
+    }
+
+    function saveConfig() {
+        config.vodafone = document.getElementById("cfgVodafone").value.trim() || DEFAULT_CONFIG.vodafone;
+        config.etisalat = document.getElementById("cfgEtisalat").value.trim() || DEFAULT_CONFIG.etisalat;
+        config.orange = document.getElementById("cfgOrange").value.trim() || DEFAULT_CONFIG.orange;
+        config.instapay = document.getElementById("cfgInstapay").value.trim() || DEFAULT_CONFIG.instapay;
+        config.whatsapp = document.getElementById("cfgWhatsapp").value.trim().replace(/\D/g, "") || DEFAULT_CONFIG.whatsapp;
+        config.commCashToInsta = parseFloat(document.getElementById("cfgCommCashToInsta").value);
+        if (isNaN(config.commCashToInsta) || config.commCashToInsta < 0) config.commCashToInsta = 2.0;
+        config.commInstaToCash = parseFloat(document.getElementById("cfgCommInstaToCash").value);
+        if (isNaN(config.commInstaToCash) || config.commInstaToCash < 0) config.commInstaToCash = 1.0;
+
+        localStorage.setItem("instacash_config", JSON.stringify(config));
+        applyConfigToUI();
+    }
+
+    function populateConfigInputs() {
+        document.getElementById("cfgVodafone").value = config.vodafone;
+        document.getElementById("cfgEtisalat").value = config.etisalat;
+        document.getElementById("cfgOrange").value = config.orange;
+        document.getElementById("cfgInstapay").value = config.instapay;
+        document.getElementById("cfgWhatsapp").value = config.whatsapp;
+        document.getElementById("cfgCommCashToInsta").value = config.commCashToInsta;
+        document.getElementById("cfgCommInstaToCash").value = config.commInstaToCash;
+    }
+
+    function applyConfigToUI() {
+        const badge = document.getElementById("statusBadge");
+        const alertBar = document.getElementById("alertBar");
+        const convertBtn = document.getElementById("convertBtn");
+
+        if (config.isOpen) {
+            badge.className = "status-badge";
+            badge.innerText = "🟢 الخدمة متاحة";
+            alertBar.innerText = "⏰ الخدمة متاحة يومياً من 02:00 PM حتى 04:00 AM";
+            convertBtn.disabled = false;
+            convertBtn.innerText = "تحويل الآن 🚀";
+        } else {
+            badge.className = "status-badge closed";
+            badge.innerText = "🔴 متوقف مؤقتاً";
+            alertBar.innerText = "⚠️ الخدمة متوقفة حالياً — يمكنك العودة أثناء مواعيد العمل أو التواصل مع الدعم";
+            convertBtn.disabled = true;
+            convertBtn.innerText = "الخدمة غير متاحة حالياً";
+        }
+
+        const waUrl = `https://wa.me/${config.whatsapp}?text=${encodeURIComponent("مرحباً فريق دعم إنستا كاش، أحتاج مساعدة.")}`;
+        document.getElementById("waQuickBtn").href = waUrl;
+        document.getElementById("waNavBtn").href = waUrl;
+    }
+
+    function toggleSiteStatus() {
+        config.isOpen = !config.isOpen;
+        localStorage.setItem("instacash_config", JSON.stringify(config));
+        applyConfigToUI();
+    }
+
+    function getCurrentCommission() {
+        return direction === "cash_to_instapay"
+            ? (config.commCashToInsta / 100)
+            : (config.commInstaToCash / 100);
+    }
+
+    function setDirection(dir) {
+        direction = dir;
+        document.getElementById("tab-cash-to-instapay").classList.toggle("active", dir === "cash_to_instapay");
+        document.getElementById("tab-instapay-to-cash").classList.toggle("active", dir === "instapay_to_cash");
+
+        const isCashToInsta = dir === "cash_to_instapay";
+        document.getElementById("sendMethod").style.display = isCashToInsta ? "block" : "none";
+        document.getElementById("sendFixedBadge").style.display = isCashToInsta ? "none" : "block";
+        document.getElementById("receiveFixedBadge").style.display = isCashToInsta ? "block" : "none";
+        document.getElementById("receiveMethod").style.display = isCashToInsta ? "none" : "block";
+
+        updateUI();
+        calcFromReceive();
+    }
+
+    function updateUI() {
+        const rate = getCurrentCommission();
+        const pct = (rate * 100).toFixed(1).replace(/\.0$/, "");
+        const sampleSend = Math.round(1000 * (1 + rate));
+
+        if (direction === "cash_to_instapay") {
+            const method = document.getElementById("sendMethod").value;
+            document.getElementById("rateInfo").innerHTML =
+                `الحد الأدنى: <strong>${config.minAmount.toLocaleString()} جنيه</strong> | الحد الأقصى: <strong>${config.maxAmount.toLocaleString()} جنيه</strong><br>` +
+                `سعر الصرف: <strong>1000 إنستاباي = ${sampleSend} ${method}</strong> (عمولة ${pct}%)`;
+        } else {
+            const method = document.getElementById("receiveMethod").value;
+            document.getElementById("rateInfo").innerHTML =
+                `الحد الأدنى: <strong>${config.minAmount.toLocaleString()} جنيه</strong> | الحد الأقصى: <strong>${config.maxAmount.toLocaleString()} جنيه</strong><br>` +
+                `سعر الصرف: <strong>1000 ${method} = ${sampleSend} إنستاباي</strong> (عمولة ${pct}%)`;
+        }
+    }
+
+    function calcFromSend() {
+        const rate = getCurrentCommission();
+        const send = parseFloat(document.getElementById("sendAmount").value) || 0;
+        const receive = Math.floor(send / (1 + rate));
+        document.getElementById("receiveAmount").value = receive;
+    }
+
+    function calcFromReceive() {
+        const rate = getCurrentCommission();
+        const receive = parseFloat(document.getElementById("receiveAmount").value) || 0;
+        const send = Math.ceil(receive * (1 + rate));
+        document.getElementById("sendAmount").value = send;
+    }
+
+    function getReceivingTarget(methodName) {
+        if (direction === "instapay_to_cash") return config.instapay;
+        if (methodName.includes("فودافون")) return config.vodafone;
+        if (methodName.includes("اتصالات")) return config.etisalat;
+        if (methodName.includes("أورنج")) return config.orange;
+        return config.vodafone;
+    }
+
+    function openCheckout() {
+        if (!config.isOpen) return;
+
+        const receive = parseFloat(document.getElementById("receiveAmount").value) || 0;
+        const send = parseFloat(document.getElementById("sendAmount").value) || 0;
+
+        if (receive < config.minAmount || receive > config.maxAmount) {
+            alert(`⚠️ يجب أن يكون مبلغ الاستلام بين ${config.minAmount.toLocaleString()} و ${config.maxAmount.toLocaleString()} جنيه.`);
+            return;
+        }
+
+        const isCashToInsta = direction === "cash_to_instapay";
+        const activeWalletMethod = isCashToInsta
+            ? document.getElementById("sendMethod").value
+            : document.getElementById("receiveMethod").value;
+
+        const sendMethodText = isCashToInsta ? activeWalletMethod : "إنستاباي (InstaPay)";
+        const target = getReceivingTarget(activeWalletMethod);
+
+        document.getElementById("modalSendAmt").innerText = send;
+        document.getElementById("modalSendMethod").innerText = sendMethodText;
+        document.getElementById("targetWalletNumber").innerText = target;
+
+        document.getElementById("senderFieldLabel").innerText = isCashToInsta
+            ? "رقم المحفظة الذي قمت بالتحويل منه:"
+            : "عنوان إنستاباي (IPA) الذي ستحول منه:";
+        document.getElementById("senderAccount").placeholder = isCashToInsta
+            ? "مثال: 010xxxxxxxx"
+            : "مثال: name@instapay";
+
+        document.getElementById("receiverFieldLabel").innerText = isCashToInsta
+            ? "عنوان إنستاباي (IPA) أو رقم الاستلام:"
+            : `رقم محفظة (${activeWalletMethod}) المطلوب الاستلام عليها:`;
+        document.getElementById("receiverAccount").placeholder = isCashToInsta
+            ? "مثال: username@instapay"
+            : "مثال: 010xxxxxxxx";
+
+        document.getElementById("checkoutModal").classList.add("show");
+    }
+
+    function closeModal() {
+        document.getElementById("checkoutModal").classList.remove("show");
+    }
+
+    function copyWallet() {
+        const num = document.getElementById("targetWalletNumber").innerText;
+        navigator.clipboard.writeText(num);
+        alert("تم النسخ: " + num);
+    }
+
+    function submitOrder() {
+        const sender = document.getElementById("senderAccount").value.trim();
+        const receiver = document.getElementById("receiverAccount").value.trim();
+
+        if (sender.length < 4 || receiver.length < 4) {
+            alert("⚠️ يرجى إدخال بيانات المرسل والمستلم بشكل صحيح.");
+            return;
+        }
+
+        const isCashToInsta = direction === "cash_to_instapay";
+        const activeWalletMethod = isCashToInsta
+            ? document.getElementById("sendMethod").value
+            : document.getElementById("receiveMethod").value;
+
+        const order = {
+            id: "IC-" + Math.floor(100000 + Math.random() * 900000),
+            direction: isCashToInsta ? `${activeWalletMethod} ➔ InstaPay` : `InstaPay ➔ ${activeWalletMethod}`,
+            send: document.getElementById("sendAmount").value,
+            receive: document.getElementById("receiveAmount").value,
+            target: document.getElementById("targetWalletNumber").innerText,
+            sender: sender,
+            receiver: receiver,
+            date: new Date().toLocaleString("ar-EG"),
+            status: "قيد المراجعة ⏳"
+        };
+
+        const orders = JSON.parse(localStorage.getItem("instacash_orders") || "[]");
+        orders.unshift(order);
+        localStorage.setItem("instacash_orders", JSON.stringify(orders));
+
+        document.getElementById("senderAccount").value = "";
+        document.getElementById("receiverAccount").value = "";
+        closeModal();
+
+        alert(`🎉 تم تسجيل الطلب رقم ${order.id} بنجاح!`);
+        switchTab("orders");
+    }
+
+    function renderOrders() {
+        const orders = JSON.parse(localStorage.getItem("instacash_orders") || "[]");
+        const container = document.getElementById("ordersList");
+        if (orders.length === 0) {
+            container.innerHTML = `<p style="color:var(--muted); font-size:0.85rem; text-align:center; padding:20px 0;">لا توجد معاملات مسجلة حتى الآن.</p>`;
+            return;
+        }
+
+        container.innerHTML = orders.map(o => `
+            <div class="tx-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:6px;">
+                    <strong>#${o.id} • ${o.direction}</strong>
+                    <span class="badge-pending">${o.status}</span>
+                </div>
+                <div>المُرسل: <b>${o.send} ج.م</b> (إلى: <code>${o.target}</code>)</div>
+                <div>المُستلم: <b style="color:#059669;">${o.receive} ج.م</b> (إلى: <code>${o.receiver}</code>)</div>
+                <div style="font-size:0.75rem; color:var(--muted); margin-top:4px;">${o.date}</div>
+            </div>
+        `).join("");
+    }
+
+    function exportOrdersJSON() {
+        const orders = JSON.parse(localStorage.getItem("instacash_orders") || "[]");
+        const blob = new Blob([JSON.stringify(orders, null, 2)], { type: "application/json" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = "instacash-orders.json";
+        a.click();
+        URL.revokeObjectURL(url);
+    }
+
+    function switchTab(tab) {
+        document.querySelectorAll(".page").forEach(p => p.classList.remove("active"));
+        document.querySelectorAll(".nav-item").forEach(n => n.classList.remove("active"));
+
+        document.getElementById("page-" + tab).classList.add("active");
+        const navBtn = document.getElementById("nav-" + tab);
+        if (navBtn) navBtn.classList.add("active");
+
+        if (tab === "orders") renderOrders();
+        if (tab === "more") populateConfigInputs();
+    }
+
+    applyConfigToUI();
+    updateUI();
+    calcFromReceive();
+</script>
+
+</body>
+</html>
