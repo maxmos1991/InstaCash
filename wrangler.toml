@@ -1,3 +1,6 @@
 name = "instacash"
 main = "worker/index.js"
 compatibility_date = "2026-04-01"
+
+[vars]
+SUPABASE_URL = "https://syrwvarhajawizpdlkcc.supabase.co"
