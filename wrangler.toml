@@ -1,6 +1,3 @@
-name = "instacash-api"
+name = "instacash"
 main = "worker/index.js"
-compatibility_date = "2026-06-01"
-
-[vars]
-ALLOWED_ORIGIN = "*"
+compatibility_date = "2026-04-01"
